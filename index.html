@@ -1,0 +1,1370 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GNC // SEAT 0 BUILD ARCHIVE — LIVE INTERACTIVE INDEX</title>
+  <meta name="description" content="Interactive Swiss-grid archive of live GetNewCustomers.com contractor demos, lead-capture engines, Desk Zero Academy, and open-source multi-agent operations." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230C0C0C'/%3E%3Crect x='5' y='5' width='22' height='22' fill='none' stroke='%23F4F4F0' stroke-width='2'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23E61919'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ========================================================================
+       SWISS INDUSTRIAL PRINT — ZERO RADIUS · 1PX MATHEMATICAL GRID · ZERO SLOP
+       Substrate: #F4F4F0 · Carbon Ink: #0C0C0C · Single Accent: #E61919
+       ======================================================================== */
+    :root {
+      --paper: #F4F4F0;
+      --paper-alt: #EAEAE4;
+      --ink: #0C0C0C;
+      --ink-mid: #3E3E3A;
+      --ink-soft: #666660;
+      --red: #E61919;
+      --red-dark: #C21212;
+      --grid-line: #0C0C0C;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0 !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle analog paper grain overlay */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--red);
+      outline-offset: -3px;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ========================================================================
+       TOP TELEMETRY BAR (STRICT 1PX COMPARTMENTS)
+       ======================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--paper);
+      border-bottom: 2px solid var(--ink);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: stretch;
+    }
+
+    .brand-cell {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1.25rem;
+      border-right: 1px solid var(--ink);
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .brand-sq {
+      width: 14px;
+      height: 14px;
+      background: var(--red);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .nav-cells {
+      display: flex;
+      align-items: stretch;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-cells::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-cells a {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.85rem 1.15rem;
+      border-right: 1px solid var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      transition: background-color 120ms linear, color 120ms linear;
+    }
+
+    .nav-cells a:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .status-cell {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.25rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--ink);
+      color: var(--paper);
+      white-space: nowrap;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--red);
+      display: inline-block;
+    }
+
+    /* ========================================================================
+       MACRO SWISS HERO
+       ======================================================================== */
+    .hero {
+      border-bottom: 2px solid var(--ink);
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.75fr);
+    }
+
+    .hero-left {
+      padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 3.5vw, 3rem);
+      border-right: 1px solid var(--ink);
+      position: relative;
+    }
+
+    .hero-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-mid);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-meta-bar strong {
+      color: var(--red);
+    }
+
+    .macro-title {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(3rem, 7.6vw, 7.2rem);
+      line-height: 0.88;
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+      margin-bottom: 1.75rem;
+    }
+
+    .macro-title .accent {
+      color: var(--red);
+    }
+
+    .hero-sub {
+      font-size: 1.06rem;
+      max-width: 58ch;
+      color: var(--ink-mid);
+      margin-bottom: 2rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      border: 1px solid var(--ink);
+      display: inline-flex;
+    }
+
+    .btn-solid, .btn-outline {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.95rem 1.4rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: background-color 120ms linear, color 120ms linear;
+    }
+
+    .btn-solid {
+      background: var(--ink);
+      color: var(--paper);
+      border-right: 1px solid var(--ink);
+    }
+
+    .btn-solid:hover {
+      background: var(--red);
+      color: var(--paper);
+    }
+
+    .btn-outline {
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      background: var(--paper-alt);
+    }
+
+    /* Right Hero Telemetry Column */
+    .hero-right {
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    .spec-header {
+      padding: 0.9rem 1.25rem;
+      border-bottom: 1px solid var(--ink);
+      background: var(--paper-alt);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--ink);
+    }
+
+    .metric-cell {
+      background: var(--paper);
+      padding: 1.35rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .metric-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .metric-val {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(1.7rem, 2.8vw, 2.55rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+    }
+
+    .metric-val.is-red {
+      color: var(--red);
+    }
+
+    .metric-note {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--ink-mid);
+    }
+
+    /* ========================================================================
+       SECTION STRIP HEADERS
+       ======================================================================== */
+    .sec-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem clamp(1.25rem, 3.5vw, 3rem);
+      border-bottom: 1px solid var(--ink);
+      background: var(--paper-alt);
+    }
+
+    .sec-bar h2 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+    }
+
+    .sec-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    /* ========================================================================
+       INTERACTIVE LIVE STAGE & ARCHIVE INSPECTOR
+       ======================================================================== */
+    .stage-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: stretch;
+      border-bottom: 1px solid var(--ink);
+      background: var(--paper);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+    }
+
+    .filter-btn {
+      padding: 0.85rem 1.1rem;
+      border-right: 1px solid var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      transition: background-color 110ms linear, color 110ms linear;
+    }
+
+    .filter-btn:hover {
+      background: var(--paper-alt);
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      border-left: 1px solid var(--ink);
+      min-width: 260px;
+      flex: 0 1 320px;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .search-wrap input::placeholder {
+      color: var(--ink-soft);
+    }
+
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: 390px minmax(0, 1fr);
+      border-bottom: 2px solid var(--ink);
+      min-height: 700px;
+    }
+
+    /* Left Archive List */
+    .archive-rail {
+      border-right: 1px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      max-height: 760px;
+      overflow-y: auto;
+      background: var(--paper);
+    }
+
+    .archive-item {
+      text-align: left;
+      padding: 1.05rem 1.2rem;
+      border-bottom: 1px solid var(--ink);
+      display: grid;
+      gap: 0.35rem;
+      transition: background-color 110ms linear, color 110ms linear;
+    }
+
+    .archive-item:hover {
+      background: var(--paper-alt);
+    }
+
+    .archive-item.active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .item-id {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .archive-item.active .item-id {
+      color: #FF4D4D;
+    }
+
+    .item-cat {
+      color: var(--ink-soft);
+    }
+
+    .archive-item.active .item-cat {
+      color: #B8B8B0;
+    }
+
+    .item-name {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 1.02rem;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+    }
+
+    .item-desc {
+      font-size: 0.84rem;
+      color: var(--ink-mid);
+      line-height: 1.4;
+    }
+
+    .archive-item.active .item-desc {
+      color: #D2D2CA;
+    }
+
+    /* Right Live Viewport Stage */
+    .stage-pane {
+      display: flex;
+      flex-direction: column;
+      background: var(--paper-alt);
+    }
+
+    .stage-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid var(--ink);
+      background: var(--paper);
+    }
+
+    .stage-url-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      min-width: 0;
+    }
+
+    .stage-title {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    .stage-url {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--ink-soft);
+      word-break: break-all;
+    }
+
+    .stage-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0;
+      border: 1px solid var(--ink);
+    }
+
+    .vp-btn, .open-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.55rem 0.78rem;
+      border-right: 1px solid var(--ink);
+      background: var(--paper);
+      white-space: nowrap;
+    }
+
+    .vp-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .open-btn {
+      border-right: none;
+      background: var(--red);
+      color: var(--paper);
+    }
+
+    .open-btn:hover {
+      background: var(--red-dark);
+    }
+
+    .stage-canvas {
+      flex: 1;
+      padding: 1.25rem;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      background-image:
+        linear-gradient(to right, rgba(12, 12, 12, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(12, 12, 12, 0.07) 1px, transparent 1px);
+      background-size: 24px 24px;
+      min-height: 520px;
+      overflow-x: auto;
+    }
+
+    .frame-shell {
+      width: 100%;
+      max-width: 100%;
+      border: 2px solid var(--ink);
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      transition: width 180ms linear;
+    }
+
+    .frame-shell.vp-tablet {
+      width: 820px;
+    }
+
+    .frame-shell.vp-mobile {
+      width: 390px;
+    }
+
+    .frame-chrome {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.45rem 0.75rem;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .frame-chrome .http-ok {
+      color: #FF5555;
+      font-weight: 700;
+    }
+
+    .stage-iframe {
+      width: 100%;
+      height: 500px;
+      border: 0;
+      display: block;
+      background: #FFFFFF;
+    }
+
+    .receipt-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--ink);
+      border-top: 1px solid var(--ink);
+    }
+
+    .receipt-cell {
+      background: var(--paper);
+      padding: 0.85rem 1rem;
+    }
+
+    .receipt-k {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.25rem;
+    }
+
+    .receipt-v {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    /* ========================================================================
+       INTERACTIVE SEAT 0 COMMAND PIPELINE
+       ======================================================================== */
+    .pipeline-section {
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .pipeline-nodes {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--ink);
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .pipe-btn {
+      background: var(--paper);
+      padding: 1.3rem 1.15rem;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      transition: background-color 110ms linear, color 110ms linear;
+    }
+
+    .pipe-btn:hover {
+      background: var(--paper-alt);
+    }
+
+    .pipe-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .pipe-step {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: 0.08em;
+    }
+
+    .pipe-btn.active .pipe-step {
+      color: #FF4D4D;
+    }
+
+    .pipe-title {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    .pipe-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      color: var(--ink-soft);
+    }
+
+    .pipe-btn.active .pipe-sub {
+      color: #C2C2BA;
+    }
+
+    .pipe-detail {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 1px;
+      background: var(--ink);
+    }
+
+    .pipe-panel {
+      background: var(--paper);
+      padding: clamp(1.35rem, 3vw, 2.25rem);
+    }
+
+    .pipe-panel h3 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 1.45rem;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.75rem;
+    }
+
+    .pipe-panel p {
+      color: var(--ink-mid);
+      max-width: 62ch;
+      margin-bottom: 1rem;
+    }
+
+    .pipe-list {
+      list-style: none;
+      display: grid;
+      gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+    }
+
+    .pipe-list li::before {
+      content: ">>> ";
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .pipe-spec-box {
+      background: var(--paper-alt);
+      padding: clamp(1.35rem, 3vw, 2.25rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .pipe-spec-box code {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 1rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* ========================================================================
+       FOOTER
+       ======================================================================== */
+    .footer {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1px;
+      background: var(--ink);
+    }
+
+    .footer-cell {
+      background: var(--paper);
+      padding: 1.35rem clamp(1.25rem, 3.5vw, 3rem);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-mid);
+    }
+
+    .footer-cell strong {
+      color: var(--ink);
+    }
+
+    /* ========================================================================
+       RESPONSIVE (IPAD 820PX & MOBILE 390PX)
+       ======================================================================== */
+    @media (max-width: 1080px) {
+      .hero,
+      .inspector-grid,
+      .pipe-detail {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-left {
+        border-right: none;
+        border-bottom: 1px solid var(--ink);
+      }
+
+      .archive-rail {
+        border-right: none;
+        border-bottom: 1px solid var(--ink);
+        max-height: 310px;
+      }
+
+      .pipeline-nodes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .receipt-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .nav-cells {
+        grid-column: 1 / -1;
+        order: 3;
+        border-top: 1px solid var(--ink);
+      }
+
+      .brand-cell {
+        border-right: none;
+        padding: 0.7rem 0.9rem;
+        font-size: 0.88rem;
+      }
+
+      .status-cell {
+        padding: 0.7rem 0.85rem;
+        font-size: 0.65rem;
+      }
+
+      .search-wrap {
+        border-left: none;
+        border-top: 1px solid var(--ink);
+        width: 100%;
+        flex: 1 1 100%;
+      }
+
+      .filter-btn {
+        font-size: 0.66rem;
+        padding: 0.72rem 0.78rem;
+      }
+
+      .metrics-grid,
+      .pipeline-nodes,
+      .receipt-strip,
+      .footer {
+        grid-template-columns: 1fr;
+      }
+
+      .stage-canvas {
+        padding: 0.65rem;
+      }
+
+      .stage-iframe {
+        height: 420px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand-cell" href="#top">
+      <span class="brand-sq" aria-hidden="true"></span>
+      <span>GNC // ARCHIVE</span>
+    </a>
+    <nav class="nav-cells" aria-label="Primary sections">
+      <a href="#inspector">[01] LIVE INSPECTOR</a>
+      <a href="#architecture">[02] SEAT 0 PIPELINE</a>
+      <a href="https://drive.google.com/drive/folders/1QhKl9x3Yhxb6Mgv0DMYEOEcTt0cbn49b" target="_blank" rel="noopener noreferrer">[03] DRIVE VAULT ↗</a>
+    </nav>
+    <div class="status-cell">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span>08 LIVE // HTTP 200</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-left">
+        <div class="hero-meta-bar">
+          <span>[ SEAT 0 COMMAND INDEX // REV 2026.11.27 ]</span>
+          <span><strong>HUMMELSTOWN, PA</strong> · CENTRAL PA FLEET</span>
+        </div>
+        <h1 class="macro-title">
+          ONE DESK.<br />
+          THREE TRADES.<br />
+          <span class="accent">ZERO SLOP.</span>
+        </h1>
+        <p class="hero-sub">
+          Every live website, custom contractor redesign demo, Formspree lead engine, and autonomous 5-bot operating system shipped across November 25–27, 2026 — inspectable live right inside this browser without leaving the page.
+        </p>
+        <div class="hero-cta-row">
+          <a class="btn-solid" href="#inspector">LAUNCH LIVE INSPECTOR &darr;</a>
+          <a class="btn-outline" href="#architecture">INSPECT SEAT 0 PIPELINE &rarr;</a>
+        </div>
+      </div>
+
+      <aside class="hero-right" aria-label="Verified operational telemetry">
+        <div class="spec-header">
+          <span>[ VERIFIED RECEIPTS ]</span>
+          <span>NOV 25–27, 2026</span>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-cell">
+            <span class="metric-label">01 / LIVE BUILDS</span>
+            <data class="metric-val is-red" value="8">08</data>
+            <span class="metric-note">HOSTINGER HTTPS 200</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-label">02 / PORTFOLIO FLEET</span>
+            <data class="metric-val" value="22">22</data>
+            <span class="metric-note">SELF-HOSTED SITES</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-label">03 / OPEN-SOURCE BOTS</span>
+            <data class="metric-val" value="10">10</data>
+            <span class="metric-note">MAUSBOT + OPENBOT</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-label">04 / THANKSGIVING RUN</span>
+            <data class="metric-val is-red" value="2.85">$2.85</data>
+            <span class="metric-note">202.1M DEEPSEEK TOKENS</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-label">05 / PA PROSPECTS</span>
+            <data class="metric-val" value="64">64+</data>
+            <span class="metric-note">292+ SOURCED CHANNELS</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-label">06 / UNAUTHORIZED SENDS</span>
+            <data class="metric-val" value="0">00</data>
+            <span class="metric-note">HARD SEAT 0 GATES</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ======================================================================
+         MODULE 01: INTERACTIVE LIVE ARCHIVE INSPECTOR
+         ====================================================================== -->
+    <section id="inspector">
+      <div class="sec-bar">
+        <h2>[01] LIVE BUILD INSPECTOR</h2>
+        <span class="sec-code">CLICK ANY UNIT TO PREVIEW LIVE IN DESKTOP / IPAD / MOBILE</span>
+      </div>
+
+      <div class="stage-toolbar">
+        <div class="filter-group" id="filterGroup" role="group" aria-label="Filter archive by category">
+          <button type="button" class="filter-btn active" data-cat="ALL" aria-pressed="true">ALL (08)</button>
+          <button type="button" class="filter-btn" data-cat="DEMO" aria-pressed="false">CUSTOM DEMOS (03)</button>
+          <button type="button" class="filter-btn" data-cat="LEAD" aria-pressed="false">LEAD ENGINES (03)</button>
+          <button type="button" class="filter-btn" data-cat="SYSTEM" aria-pressed="false">SYSTEMS &amp; FLEET (02)</button>
+        </div>
+        <div class="search-wrap">
+          <input type="search" id="archiveSearch" placeholder="FILTER BY TRADE, SHOP, OR STACK..." aria-label="Filter builds" />
+        </div>
+      </div>
+
+      <div class="inspector-grid">
+        <div class="archive-rail" id="archiveRail" role="listbox" aria-label="Select a live build to inspect">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="stage-pane">
+          <div class="stage-head">
+            <div class="stage-url-block">
+              <div class="stage-title" id="stageTitle">LOADING...</div>
+              <div class="stage-url" id="stageUrl"></div>
+            </div>
+            <div class="stage-controls">
+              <button type="button" class="vp-btn active" data-vp="desktop" aria-pressed="true">DESKTOP</button>
+              <button type="button" class="vp-btn" data-vp="tablet" aria-pressed="false">IPAD 820</button>
+              <button type="button" class="vp-btn" data-vp="mobile" aria-pressed="false">MOBILE 390</button>
+              <a class="open-btn" id="stageOpenLink" href="#" target="_blank" rel="noopener noreferrer">OPEN LIVE ↗</a>
+            </div>
+          </div>
+
+          <div class="stage-canvas">
+            <div class="frame-shell" id="frameShell">
+              <div class="frame-chrome">
+                <span id="frameLabel">VIEWPORT // 100% DESKTOP</span>
+                <span class="http-ok" id="frameStatus">LIVE // HTTP 200</span>
+              </div>
+              <iframe class="stage-iframe" id="stageIframe" title="Live build preview" loading="lazy"></iframe>
+            </div>
+          </div>
+
+          <div class="receipt-strip" id="receiptStrip">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MODULE 02: INTERACTIVE SEAT 0 MULTI-AGENT PIPELINE
+         ====================================================================== -->
+    <section id="architecture" class="pipeline-section">
+      <div class="sec-bar">
+        <h2>[02] SEAT 0 COMMAND ARCHITECTURE</h2>
+        <span class="sec-code">CLICK ANY STAGE TO INSPECT LIVE GOVERNANCE &amp; TOOLING</span>
+      </div>
+
+      <div class="pipeline-nodes" id="pipelineNodes" role="tablist" aria-label="Seat 0 command pipeline stages">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="pipe-detail" id="pipeDetail">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-cell">
+      <strong>GETNEWCUSTOMERS.COM // SEAT 0 ARCHIVE</strong> · BUILT BY JASON C. TIERNEY · HUMMELSTOWN, PA
+    </div>
+    <div class="footer-cell">
+      SWISS INDUSTRIAL PRINT // ZERO AI SLOP // NOV 27, 2026
+    </div>
+  </footer>
+
+  <script>
+    const BUILDS = [
+      {
+        id: "UNIT 01",
+        cat: "DEMO",
+        catLabel: "CUSTOM DEMO · ELECTRICIAN",
+        name: "Bitner Electric Redesign",
+        desc: "Monday #1 Harrisburg call-sheet target (Est. 1975). Tactile circuit-breaker Service Directory hero + verified license PA180565.",
+        url: "https://limitless-lime-goshawk-85.hostingersite.com/sites/bitner-electric-demo/",
+        builder: "MausBot (Codex / DeepSeek)",
+        auditor: "Antigravity Playwright (1440 + 390)",
+        delivery: "Demo Preview Only (noindex)",
+        repo: "MausBot ops/jobs/2026-11-26-bitner-electric-demo"
+      },
+      {
+        id: "UNIT 02",
+        cat: "DEMO",
+        catLabel: "CUSTOM DEMO · PLUMBING",
+        name: "Mike Leonard's Plumbing",
+        desc: "Monday #1 Hershey plumbing target. Editorial slate & copper design with machined 6-service Dispatch Directory card.",
+        url: "https://limitless-lime-goshawk-85.hostingersite.com/sites/mike-leonard-plumbing-demo/",
+        builder: "OpenBot (gpt-6.1-terra) + Antigravity",
+        auditor: "Antigravity Playwright (0 errors)",
+        delivery: "Demo Preview Only (noindex)",
+        repo: "github.com/amulektwo/gnc-mike-leonard-plumbing-demo"
+      },
+      {
+        id: "UNIT 03",
+        cat: "DEMO",
+        catLabel: "CUSTOM DEMO · LANDSCAPING",
+        name: "JPB Landscaping Concept",
+        desc: "Unofficial Mechanicsburg hardscape & grounds redesign concept built by MausBot and independently audited by OpenBot.",
+        url: "https://limitless-lime-goshawk-85.hostingersite.com/sites/landscaping-jpb-concept/",
+        builder: "MausBot (Codex Builder)",
+        auditor: "OpenBot Cross-Bot Audit",
+        delivery: "Demo Preview Only (noindex)",
+        repo: "MausBot ops/jobs/2026-11-27-jpb-concept-approved-stage"
+      },
+      {
+        id: "UNIT 04",
+        cat: "LEAD",
+        catLabel: "LEAD ENGINE · ELECTRICIAN",
+        name: "GNC Panel Estimate Map",
+        desc: "Live contractor lead-capture page for the free 1-page Panel Estimate Follow-Up Map with real authenticated Formspree delivery.",
+        url: "https://limitless-lime-goshawk-85.hostingersite.com/sites/electrician-landing/",
+        builder: "MausBot + Codex Builder",
+        auditor: "SPF/DKIM/DMARC Pass + Dedupe Verified",
+        delivery: "LIVE Formspree (xyewvbwy -> jason@ugcjay.com)",
+        repo: "github.com/amulektwo/gnc-electrician-landing (private)"
+      },
+      {
+        id: "UNIT 05",
+        cat: "LEAD",
+        catLabel: "LEAD ENGINE · PLUMBING",
+        name: "GNC Plumbing Estimate Map",
+        desc: "Deep blueprint slate & copper lead engine with SQLite atomic dedupe, honeypot, and verified live Formspree delivery.",
+        url: "https://limitless-lime-goshawk-85.hostingersite.com/sites/plumbing-landing/",
+        builder: "Antigravity + OpenBot Roster",
+        auditor: "Playwright + Live API Smoke Test (6/6 Pass)",
+        delivery: "LIVE Formspree (xyewvbwy -> jason@ugcjay.com)",
+        repo: "github.com/amulektwo/gnc-plumbing-landing"
+      },
+      {
+        id: "UNIT 06",
+        cat: "LEAD",
+        catLabel: "LEAD ENGINE · LANDSCAPING",
+        name: "GNC Landscaping Landing",
+        desc: "Staged Central PA landscaping campaign front door paired with 46 researched shops, 15-shop shortlist, and 292 channel records.",
+        url: "https://limitless-lime-goshawk-85.hostingersite.com/sites/landscaping/",
+        builder: "MausBot Crew",
+        auditor: "OpenBot Independent Audit + Repair Loop",
+        delivery: "Staged Hostinger Build",
+        repo: "MausBot ops/jobs/2026-11-27-landscaping-expansion-stage"
+      },
+      {
+        id: "UNIT 07",
+        cat: "SYSTEM",
+        catLabel: "OPERATING SYSTEM · TRAINING",
+        name: "Desk Zero Academy v2.3",
+        desc: "Interactive multi-agent commander studio with 7 field cases, 5-channel Patchbay (including CH 05 Sovereign Foremen), and 33-bucket spine.",
+        url: "https://visual-orchid-gerbil-17.hostingersite.com/?v=2.3",
+        builder: "Antigravity (Neon)",
+        auditor: "Playwright 1440 / 820 / 390 + Persistence Pass",
+        delivery: "Live Studio + LocalStorage Persistence",
+        repo: "github.com/amulektwo/desk-zero-academy"
+      },
+      {
+        id: "UNIT 08",
+        cat: "SYSTEM",
+        catLabel: "PORTFOLIO FLEET · 22 SITES",
+        name: "GNC 22-Site Hostinger Fleet",
+        desc: "Self-hosted contractor portfolio hub across multiple trades with restored Scroll Cinema scenes and unified /api/lead.php routing.",
+        url: "https://limitless-lime-goshawk-85.hostingersite.com/",
+        builder: "Claude Code + Codex + Antigravity",
+        auditor: "390px Overflow & 3 Lead Forms Verified",
+        delivery: "LIVE Hostinger Business Staging",
+        repo: "github.com/amulektwo/gnc-hostinger-fleet"
+      }
+    ];
+
+    const PIPELINE = [
+      {
+        step: "STAGE 01",
+        title: "SEAT 0 (JASON)",
+        sub: "DIRECTION & APPROVAL",
+        headline: "One human commander. Hard stop on money, DNS, and sends.",
+        body: "Jason drives the entire fleet by voice from iPad. Bots never send cold emails, change DNS records, purchase tools, or quote prices without explicit Seat 0 approval.",
+        bullets: [
+          "Voice-first orders from iPad to one Supervisor thread",
+          "Draft-only default across all 3 trade verticals",
+          "Single-owner rule prevents competing bot routines"
+        ],
+        spec: "AUTHORITY: SEAT 0 ONLY\nHARD GATES: SENDS / DNS / SPEND / DELETES\nSOURCE OF TRUTH: GNC · LIVE COMMAND CENTER (DRIVE)"
+      },
+      {
+        step: "STAGE 02",
+        title: "SUPERVISORS",
+        sub: "NEON · CODEX · CLAUDE",
+        headline: "Signed webhook dispatch with zero screen-clicking.",
+        body: "Antigravity (Neon), Codex (Ultron), and Claude Code sit above both local open-source foremen — auditing files directly on disk, dispatching missions over locked webhooks, and handling GitHub + Hostinger deploys.",
+        bullets: [
+          "Antigravity + Codex both verified end-to-end on MausBot & OpenBot",
+          "Zero raw secrets in chat, briefs, Drive, or AI Context Flow",
+          "Shared living index in AI Context Flow (02A · GNC & Client Builds)"
+        ],
+        spec: "MAUSBOT DOOR: ops/.seat0-webhook (127.0.0.1:8800, 0600)\nOPENBOT DOOR: HMAC-SHA256 (~/.openbot-seat0-secret, 0600)\nCONTEXT CARD: 18d7edf2-db8a-4f0c-8968-0f151c23f132"
+      },
+      {
+        step: "STAGE 03",
+        title: "2 OPEN FOREMEN",
+        sub: "MAUSBOT + OPENBOT",
+        headline: "10 open-source specialist bots running on your own Mac.",
+        body: "Free open-source orchestrators eliminate SaaS lock-in and route each role to the exact model economics it needs: DeepSeek V4.1 Flash (~1.4c/M blended) for high-volume ops, GPT-6.1 Terra for visual/web, GPT-6.2 Astra for heavy engineering.",
+        bullets: [
+          "MausBot (5 bots): Electricians, Landscaping & GNC Weekly Ops",
+          "OpenBot (5 bots): Plumbing + Independent Cross-Bot Reviewer",
+          "Thanksgiving run: 202.1M DeepSeek tokens / 830 calls = $2.85"
+        ],
+        spec: "MAUSBOT: ~/.openmausbot/workspaces/shared-getnewcustomers\nOPENBOT: ~/OpenBot/Shared/gnc-plumbing\nIDLE BURN: 0 WEEKEND RUNS (87.5% SCHEDULE CUT)"
+      },
+      {
+        step: "STAGE 04",
+        title: "CROSS-AUDIT",
+        sub: "ADVERSARIAL QA LOOP",
+        headline: "The builder never grades its own homework.",
+        body: "Every build and prospect sheet passes through an independent reviewer before delivery. Today MausBot built Landscaping, OpenBot caught real page + 292-row contact defects, MausBot repaired them, and OpenBot re-verified to PASS.",
+        bullets: [
+          "Desktop 1440px + Mobile 390px overflow & console checks",
+          "Zero invented testimonials, stats, license numbers, or prices",
+          "Unknown prospect fields explicitly labeled instead of guessed"
+        ],
+        spec: "PATTERN: EXECUTE -> INDEPENDENT AUDIT -> REPAIR -> RECEIPT\nEVIDENCE: SCREENSHOTS + HTTP 200 + API SMOKE TESTS\nOUTREACH STATUS: 00 SENT (100% DRAFT-ONLY)"
+      },
+      {
+        step: "STAGE 05",
+        title: "LIVE HOSTINGER",
+        sub: "GITHUB + FORMSPREE",
+        headline: "Real self-hosted HTML/PHP with authenticated delivery.",
+        body: "Every build ships cleanly from GitHub to Hostinger with same-site PHP Formspree relays, SQLite atomic duplicate protection, honeypot traps, and verified SPF/DKIM/DMARC inbox delivery.",
+        bullets: [
+          "8 verified HTTPS 200 URLs + 22-site portfolio fleet",
+          "Live Formspree relay (xyewvbwy -> jason@ugcjay.com)",
+          "thesphereoflight.org and sibling /sites/ directories untouched"
+        ],
+        spec: "HOST: limitless-lime-goshawk-85.hostingersite.com\nACADEMY: visual-orchid-gerbil-17.hostingersite.com\nACCOUNT: u379118340 (ORDER 1009384042)"
+      }
+    ];
+
+    let activeCat = "ALL";
+    let activeBuildId = BUILDS[0].id;
+    let activeViewport = "desktop";
+    let activeStage = 0;
+
+    function renderRail() {
+      const q = document.getElementById("archiveSearch").value.trim().toLowerCase();
+      const filtered = BUILDS.filter((b) => {
+        const matchCat = activeCat === "ALL" || b.cat === activeCat;
+        const hay = `${b.id} ${b.name} ${b.catLabel} ${b.desc} ${b.builder}`.toLowerCase();
+        return matchCat && (!q || hay.includes(q));
+      });
+
+      const rail = document.getElementById("archiveRail");
+      if (!filtered.length) {
+        rail.innerHTML = `<div style="padding:1.5rem;font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:var(--ink-soft);">NO UNITS MATCH "${q.replaceAll('<', '&lt;')}". CLEAR FILTER TO VIEW ALL 08 LIVE BUILDS.</div>`;
+        return;
+      }
+
+      if (!filtered.some((b) => b.id === activeBuildId)) {
+        activeBuildId = filtered[0].id;
+      }
+
+      rail.innerHTML = filtered.map((b) => `
+        <button type="button" class="archive-item ${b.id === activeBuildId ? "active" : ""}" data-build="${b.id}" role="option" aria-selected="${b.id === activeBuildId}">
+          <div class="item-top">
+            <span class="item-id">[ ${b.id} ]</span>
+            <span class="item-cat">${b.catLabel}</span>
+          </div>
+          <div class="item-name">${b.name}</div>
+          <div class="item-desc">${b.desc}</div>
+        </button>
+      `).join("");
+
+      renderStage();
+    }
+
+    function renderStage() {
+      const b = BUILDS.find((x) => x.id === activeBuildId) || BUILDS[0];
+      document.getElementById("stageTitle").textContent = `${b.id} // ${b.name}`;
+      document.getElementById("stageUrl").textContent = b.url;
+      document.getElementById("stageOpenLink").href = b.url;
+
+      const iframe = document.getElementById("stageIframe");
+      if (iframe.dataset.loadedUrl !== b.url) {
+        iframe.src = b.url;
+        iframe.dataset.loadedUrl = b.url;
+      }
+
+      const shell = document.getElementById("frameShell");
+      shell.className = "frame-shell" + (activeViewport === "tablet" ? " vp-tablet" : activeViewport === "mobile" ? " vp-mobile" : "");
+      const vpLabels = {
+        desktop: "VIEWPORT // 100% DESKTOP",
+        tablet: "VIEWPORT // 820PX IPAD",
+        mobile: "VIEWPORT // 390PX MOBILE"
+      };
+      document.getElementById("frameLabel").textContent = vpLabels[activeViewport];
+
+      document.getElementById("receiptStrip").innerHTML = `
+        <div class="receipt-cell"><span class="receipt-k">BUILDER</span><span class="receipt-v">${b.builder}</span></div>
+        <div class="receipt-cell"><span class="receipt-k">AUDIT STATUS</span><span class="receipt-v">${b.auditor}</span></div>
+        <div class="receipt-cell"><span class="receipt-k">DELIVERY MODE</span><span class="receipt-v">${b.delivery}</span></div>
+        <div class="receipt-cell"><span class="receipt-k">SOURCE / REPO</span><span class="receipt-v">${b.repo}</span></div>
+      `;
+    }
+
+    function renderPipeline() {
+      document.getElementById("pipelineNodes").innerHTML = PIPELINE.map((p, idx) => `
+        <button type="button" class="pipe-btn ${idx === activeStage ? "active" : ""}" data-stage="${idx}" role="tab" aria-selected="${idx === activeStage}">
+          <span class="pipe-step">${p.step}</span>
+          <span class="pipe-title">${p.title}</span>
+          <span class="pipe-sub">${p.sub}</span>
+        </button>
+      `).join("");
+
+      const cur = PIPELINE[activeStage];
+      document.getElementById("pipeDetail").innerHTML = `
+        <div class="pipe-panel">
+          <h3>${cur.headline}</h3>
+          <p>${cur.body}</p>
+          <ul class="pipe-list">
+            ${cur.bullets.map((item) => `<li>${item}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="pipe-spec-box">
+          <span class="mono" style="font-size:0.68rem;font-weight:700;color:var(--red);">[ TELEMETRY SPEC // ${cur.step} ]</span>
+          <code>${cur.spec}</code>
+        </div>
+      `;
+    }
+
+    document.addEventListener("click", (e) => {
+      const fBtn = e.target.closest(".filter-btn");
+      if (fBtn) {
+        activeCat = fBtn.dataset.cat;
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          const on = btn.dataset.cat === activeCat;
+          btn.classList.toggle("active", on);
+          btn.setAttribute("aria-pressed", String(on));
+        });
+        renderRail();
+        return;
+      }
+
+      const item = e.target.closest(".archive-item");
+      if (item) {
+        activeBuildId = item.dataset.build;
+        renderRail();
+        return;
+      }
+
+      const vp = e.target.closest(".vp-btn");
+      if (vp) {
+        activeViewport = vp.dataset.vp;
+        document.querySelectorAll(".vp-btn").forEach((btn) => {
+          const on = btn.dataset.vp === activeViewport;
+          btn.classList.toggle("active", on);
+          btn.setAttribute("aria-pressed", String(on));
+        });
+        renderStage();
+        return;
+      }
+
+      const pBtn = e.target.closest(".pipe-btn");
+      if (pBtn) {
+        activeStage = Number(pBtn.dataset.stage);
+        renderPipeline();
+      }
+    });
+
+    document.getElementById("archiveSearch").addEventListener("input", renderRail);
+
+    renderRail();
+    renderPipeline();
+  </script>
+</body>
+</html>
